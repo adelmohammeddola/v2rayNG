@@ -11,12 +11,27 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Build
+          cache: gradle
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r30
+          add-to-path: true
+      - name: Build hevtun
+        run: |
+          ./compile-hevtun.sh
+      - name: Download libv2ray
+        run: |
+          mkdir -p V2rayNG/app/libs
+          curl -L -o V2rayNG/app/libs/libv2ray.aar https://github.com/2dust/AndroidLibXrayLite/releases/download/v1.0/libv2ray.aar
+      - name: Build APK
         run: |
           cd V2rayNG
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleFdroidDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Dola-APK
-          path: "**/build/outputs/apk/debug/*.apk"
+          path: "**/build/outputs/apk/fdroid/debug/*.apk"
