@@ -21,6 +21,7 @@ jobs:
           add-to-path: true
       - name: Build hevtun
         run: |
+          chmod +x ./compile-hevtun.sh
           ./compile-hevtun.sh
       - name: Download libv2ray
         run: |
