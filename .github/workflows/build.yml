@@ -1,5 +1,5 @@
 name: Build APK
-on: workflow_dispatch
+on: workflow_dتتنispatch
 jobs:
   build:
     runs-on: ubuntu-latest
