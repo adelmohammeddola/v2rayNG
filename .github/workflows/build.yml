@@ -21,6 +21,9 @@ jobs:
           add-to-path: true
       - name: Build hevtun
         run: |
+          export NDK_HOME=$ANDROID_NDK_HOME
+          if [ -z "$NDK_HOME" ]; then export NDK_HOME=$ANDROID_NDK_ROOT; fi
+          echo "NDK_HOME=$NDK_HOME"
           chmod +x ./compile-hevtun.sh
           ./compile-hevtun.sh
       - name: Download libv2ray
