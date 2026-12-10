@@ -6,7 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodulesتنز
+          : recursive
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
